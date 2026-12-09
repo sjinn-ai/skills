@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.11 - 2026-12-09
+
+- Added Nano Banana 3 (`nano-banana-3`) image generation guidance, including examples, 15 supported aspect ratios, `1K`/`2K`/`4K`/`8K` resolutions, up to 14 reference images, pre-upload validation, and no-auto-retry notes.
+- Updated the minimum supported `@sjinn-build/cli` version to 0.1.22 across setup, image generation, and the README.
+
 ## v0.1.10 - 2026-12-09
 
 - Added HappyWan (`happywan`) video generation guidance for text prompts, multimodal references, duration/aspect/resolution options, and `--audio` toggling.
