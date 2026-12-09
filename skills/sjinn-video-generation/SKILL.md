@@ -5,7 +5,7 @@ description: Generate videos with SJinn using the official sjinn video generate 
 
 # SJinn Video Generation
 
-Use this skill when the user wants to create a video from text or reference media, animate an image, control start, end, or intermediate frames, or download a generated video through SJinn.
+Use this skill when the user wants to create a video from text or reference media, animate an image, control start, end, or intermediate frames, edit or extend an existing video, or download a generated video through SJinn.
 
 ## Prerequisites
 
@@ -16,7 +16,7 @@ sjinn --version
 sjinn auth whoami
 ```
 
-The CLI must be `0.1.20` or newer for Kling 4 Omni and Frames. If either command fails or the CLI version is older, use `sjinn-setup` first.
+The CLI must be `0.1.21` or newer for HappyWan. If either command fails or the CLI version is older, use `sjinn-setup` first.
 
 ## Workflow
 
@@ -87,6 +87,26 @@ sjinn video generate --model kling4-frames --image "./start.png" --keyframe-urls
 
 Choose `kling4` for text generation or image/video references; references do not fix specific frames. Choose `kling4-frames` for explicit frame control: `--image` is required, `--keyframe-urls` contains ordered intermediate frames only, and `--end-image` is optional. Before submitting, read [Kling 4 References and Frames](references/models.md#kling-4-references-and-frames) for reference markers, frame counts, and unsupported options.
 
+HappyWan with a reference image:
+
+```bash
+sjinn video generate --model happywan --prompt "slow camera orbit around the scene with gentle ambient motion" --image-urls "./scene.png" --duration 8 --aspect 16:9 --resolution 720p --async --json
+```
+
+HappyWan Edit on an existing video without generated audio:
+
+```bash
+sjinn video generate --model happywan-edit --video-urls "./clip.mp4" --prompt "shift the lighting to golden-hour sunset" --audio false --async --json
+```
+
+HappyWan Extend on an existing video:
+
+```bash
+sjinn video generate --model happywan-extend --video-urls "./clip.mp4" --prompt "continue the camera push forward into the studio" --duration 6 --resolution 720p --async --json
+```
+
+Choose `happywan` for text-to-video or multimodal reference generation, `happywan-edit` to edit one input video, and `happywan-extend` to extend one input video. Use `--image-urls`, `--video-urls`, and `--audio-urls` for references, and `--audio true|false` (default `true`) to toggle generated audio. Before submitting, read [HappyWan Generation, Edit, and Extend](references/models.md#happywan-generation-edit-and-extend) for required inputs, duration limits, and unsupported options.
+
 End-frame video:
 
 ```bash
@@ -99,4 +119,4 @@ On success, return the task ID, primary URL, any additional URLs, model, and ela
 
 On error, summarize the CLI error plainly and suggest `sjinn-setup` only when the error indicates the CLI is missing or unauthenticated.
 
-For Kling 4, a network or response-decoding error during creation can leave the submission outcome unknown. Do not automatically resubmit: the task may already exist. If a task ID is available, query that task with `sjinn-task-status`; otherwise, ask the user to check their SJinn task history before submitting again.
+For Kling 4 and HappyWan, a network or response-decoding error during creation can leave the submission outcome unknown. Do not automatically resubmit: the task may already exist. If a task ID is available, query that task with `sjinn-task-status`; otherwise, ask the user to check their SJinn task history before submitting again.

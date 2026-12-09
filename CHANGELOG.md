@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.10 - 2026-12-09
+
+- Added HappyWan (`happywan`) video generation guidance for text prompts, multimodal references, duration/aspect/resolution options, and `--audio` toggling.
+- Added HappyWan Edit (`happywan-edit`) and HappyWan Extend (`happywan-extend`) guidance for single-video editing and extension with optional prompts and references.
+- Updated the minimum supported `@sjinn-build/cli` version to 0.1.21 across setup, video generation, and the README.
+
 ## v0.1.9 - 2026-10-19
 
 - Added Kling 4 Omni (`kling4`) video generation guidance for text prompts and image/video references.
